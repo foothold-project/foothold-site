@@ -43,7 +43,7 @@
       ]
     },
     {
-      "source": "/assets/final-deck/index(.html)?",
+      "source": "/assets/final-deck/(index|deck)(.html)?",
       "headers": [
         {
           "key": "Cache-Control",
