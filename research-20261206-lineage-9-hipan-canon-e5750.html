@@ -803,7 +803,7 @@ document.addEventListener('DOMContentLoaded',function(){
      상대경로면 team-meang/assets/... 를 찾아 항상 실패한다. */
   var IDXERR=null;
   function load(cb){if(IDX)return cb();
-    fetch('/assets/search-index.json?v=b1a84dd4').then(function(r){
+    fetch('/assets/search-index.json?v=87c6325b').then(function(r){
         if(!r.ok)throw new Error('HTTP '+r.status);
         return r.json();})
       .then(function(j){
@@ -927,8 +927,8 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 <section id="s3"><h2>왜 바꿨나: 판정표</h2>
 <p>모든 값은 같은 1,200 과제 (과제표 sha 앞자리 <code>fcb773cb</code>) 에서 잰 것이다. 판정 줄은 결과 전에 DESIGN.md 에 적어 둔 것이다.</p>
-<div class="tw"><table><thead><tr><th>판정</th><th>무엇을 재나</th><th>줄</th><th>E m5750</th><th>견준 값</th><th>결과</th></tr></thead><tbody><tr><td>J3</td><td>목표 도달 몫 (v_des 0.65 · 세 시드)</td><td>0.573 이상</td><td>0.582 · 0.580 · 0.589 (평균 <b>0.584</b>)</td><td>m3200 0.540 · V 0.553 · C m5500 0.565</td><td>통과</td></tr><tr><td>J4</td><td>A* 경로 3 m 경유점을 줄 때 도달</td><td>0.639 이상</td><td>794 / 1,200 (<b>0.662</b>)</td><td>m3200 0.596 · V 0.619 · C m5500 0.613</td><td>통과 · 지금까지 가장 높음</td></tr><tr><td>J5</td><td>공통 과제 걸린 시간</td><td>V 의 1.10 배 이하</td><td>V 의 0.93 배</td><td></td><td>통과</td></tr><tr><td>J6</td><td>속도 명령 따르기</td><td>세 명령 속도 오차 평균 0.15 이하, 그리고 v_des 1.0 속력이 0.3 의 1.5 배 이상</td><td>오차 0.248 · 0.087 · 0.423 (평균 0.253) · 평균 속력 0.55 · 0.56 · 0.58 m/s (1.05 배)</td><td>V 오차 평균 0.267</td><td><b>미달</b> (명령을 거의 무시)</td></tr><tr><td>J7</td><td>목표 1.5 m 안에서 앞뒤 바꿈 횟수 (목표 앞 왕복 · 시드 0)</td><td>782 이하 (C m5500 의 절반)</td><td>1,445</td><td>V 1,037 · C m5500 1,565</td><td><b>미달</b> (C 보다 8 % 줄었음)</td></tr><tr><td>J7</td><td>목표 1.5 m 안에서 제자리 회전 시간 (시드 0)</td><td>19.4 s 이하</td><td>27.0 s</td><td>V 38.8 s · C m5500 23.4 s</td><td><b>미달</b></td></tr><tr><td>J8</td><td>출발 때 몸이 갈 길 방향 (30° 안) 에 드는 시각의 중앙값 (시드 0)</td><td>1.6 s 이하</td><td>2.0 s</td><td>V 2.7 s · C m5500 2.5 s</td><td><b>미달</b></td></tr></tbody></table></div>
-<p>원자료 표의 「사용 성공」 칸은 세 시드 614 · 612 · 612 로, m3200 의 540 · 514 · 539 보다 많다. v_des 0.65 에서 속도 오차는 0.087 m/s 다.</p>
+<div class="tw"><table><thead><tr><th>판정</th><th>무엇을 재나</th><th>줄</th><th>E m5750</th><th>견준 값</th><th>결과</th></tr></thead><tbody><tr><td>J3</td><td>목표 도달 몫 (v_des 0.65 · 세 시드)</td><td>0.573 이상</td><td>0.582 · 0.580 · 0.589 (평균 <b>0.584</b>)</td><td>m3200 0.540 · V 0.553 · C m5500 0.565</td><td>통과</td></tr><tr><td>J4</td><td>A* 경로 3 m 경유점을 줄 때 도달</td><td>0.639 이상</td><td>794 / 1,200 (<b>0.662</b>)</td><td>m3200 0.596 · V 0.619 · C m5500 0.613</td><td>통과</td></tr><tr><td>J5</td><td>공통 과제 걸린 시간</td><td>V 의 1.10 배 이하</td><td>V 의 0.93 배</td><td></td><td>통과</td></tr><tr><td>J6</td><td>속도 명령 따르기</td><td>세 명령 속도 오차 평균 0.15 이하, 그리고 v_des 1.0 속력이 0.3 의 1.5 배 이상</td><td>오차 0.248 · 0.087 · 0.423 (평균 0.253) · 평균 속력 0.55 · 0.56 · 0.58 m/s (1.05 배)</td><td>V 오차 평균 0.267</td><td><b>미달</b></td></tr><tr><td>J7</td><td>목표 1.5 m 안에서 앞뒤 바꿈 횟수 (목표 앞 왕복 · 시드 0)</td><td>782 이하 (C m5500 의 절반)</td><td>1,445</td><td>V 1,037 · C m5500 1,565</td><td><b>미달</b></td></tr><tr><td>J7</td><td>목표 1.5 m 안에서 제자리 회전 시간 (시드 0)</td><td>19.4 s 이하</td><td>27.0 s</td><td>V 38.8 s · C m5500 23.4 s</td><td><b>미달</b></td></tr><tr><td>J8</td><td>출발 때 몸이 갈 길 방향 (30° 안) 에 드는 시각의 중앙값 (시드 0)</td><td>1.6 s 이하</td><td>2.0 s</td><td>V 2.7 s · C m5500 2.5 s</td><td><b>미달</b></td></tr></tbody></table></div>
+<p>J4 의 0.662 는 지금까지 잰 상위 판 가운데 가장 높다. J6 은 명령 속도를 바꿔도 속력이 0.55~0.58 m/s 에 머물러 명령을 거의 무시한다. J7 앞뒤 바꿈은 C m5500 보다 8 % 줄었지만 줄의 두 배에 가깝다. 원자료 표의 「사용 성공」 칸은 세 시드 614 · 612 · 612 로, m3200 의 540 · 514 · 539 보다 많다. v_des 0.65 에서 속도 오차는 0.087 m/s 다.</p>
 <p><b>그래서:</b> 목적지까지 가는 능력 (J3 · J4 · J5) 은 확실히 나아졌다. 이 셋이 앱과 발표에서 먼저 보이는 성능이라 교체했다. 속도 명령과 목표 앞 머뭇거림 (J6 · J7 · J8) 은 남은 약점으로 그대로 적는다.</p>
 </section>
 <section id="s4"><h2>실패는 어떤 모양인가 (시드 0)</h2>
@@ -1056,5 +1056,5 @@ document.querySelectorAll('[data-vcmp]').forEach(function (box) {
 </style>
 
 <!--/dark:v1-->
-<!--stamp:v1--><div class="bstamp"><span><b>FOOTHOLD</b> 프로젝트 웹 <span class="sv">v2.1.7</span></span><span>이 페이지 갱신 <span class="sv">2026-12-06 16:19</span></span><span class="gap"></span><span>바뀐 내용은 <a href="notice-latest.html">팀 공지</a>와 <a href="decisions-log.html">결정 로그</a>에</span></div><!--/stamp:v1--></body>
+<!--stamp:v1--><div class="bstamp"><span><b>FOOTHOLD</b> 프로젝트 웹 <span class="sv">v2.1.7</span></span><span>이 페이지 갱신 <span class="sv">2026-12-06 16:30</span></span><span class="gap"></span><span>바뀐 내용은 <a href="notice-latest.html">팀 공지</a>와 <a href="decisions-log.html">결정 로그</a>에</span></div><!--/stamp:v1--></body>
 </html>
