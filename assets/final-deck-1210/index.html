@@ -518,7 +518,7 @@ body:has(#appframe:not([hidden])) #remoteChip{display:none}
 
 <!-- ===== 왜 필요한가 ===== -->
 <section class="frame" data-stop="s04" data-name="04 AI 시대의 양면" data-steps="1" style="left:160px;top:2440px">
-  <video class="s04v" data-eid="s04-montage" data-only="0 1" data-freeze="1" data-wait data-once data-sound data-src="assets/media/s04-tv-v3.mp4" playsinline preload="metadata"></video>
+  <video class="s04v" data-eid="s04-montage" data-only="0 1" data-freeze="1" data-wait data-reveal data-once data-sound data-src="assets/media/s04-tv-v3.mp4" playsinline preload="metadata"></video>
   <div class="s04dim" data-eid="s04-leaddim" data-only="0"></div>
   <p class="s04lead lgp" data-eid="s04-lead" data-only="0">AI는 우리를 편하게도, <em class="k">불안하게도</em> 합니다.</p>
   <div class="s04dim" data-eid="s04-qdim" data-step="1"></div>
@@ -853,7 +853,7 @@ body:has(#appframe:not([hidden])) #remoteChip{display:none}
 </section>
 
 <section class="frame" data-stop="s20" data-name="20 다시 그 현장으로" data-steps="1" data-enter="cut" style="left:160px;top:7000px">
-  <video class="media flat" data-eid="s20-c3" data-interim="c3" data-once data-sound data-reveal data-src="assets/interim/c3-opening.mp4" playsinline preload="none" style="left:0;top:0;width:1600px;height:900px"></video>
+  <video class="media flat" data-eid="s20-c3" data-interim="c3" data-once data-sound data-reveal data-reveal-next data-src="assets/interim/c3-opening.mp4" playsinline preload="none" style="left:0;top:0;width:1600px;height:900px"></video>
   <p class="lgp" data-eid="s20-line" data-step="1" style="top:382px;font-size:50px;line-height:1.35;padding:32px 68px 36px">위험한 현장은 사람보다 <em class="k">로봇이</em> 먼저 들어갑니다.</p>
   <aside class="notes">13:30 · 05 쪽 재난 현장의 배경 · 분위기로 돌아옴. 그 속으로 C3: 로봇이 먼저 들어가고 같은 자리로 사람이 들어옴 (새 배경에 맞춘 C3 아직 없음, 지금 C3 720p 는 hf-1317). 숫자는 넣지 않음 (논의 B). 영상이 끝 장에서 멈춘 뒤 (클릭) 화면 가운데 리퀴드 글라스 판에 한 줄이 페이드 인 (팀장 10:39 · 10:47, 05 판과 같은 판 · 같은 들어옴). 처음 던진 장면에 답함.</aside>
 </section>
@@ -900,7 +900,7 @@ body:has(#appframe:not([hidden])) #remoteChip{display:none}
 <script src="assets/s16/steps-fig2.js"></script>
 <script src="assets/s16/steps-fig3.js"></script>
 <script src="assets/s16/overlay.js"></script>
-<script src="assets/talk/talk-1645.js?v=0541"></script>
+<script src="assets/talk/talk-1645.js?v=0555"></script>
 <script>window.FOOTHOLD_REMOTE_ROLE="deck";</script>
 <script src="assets/remote/remote-v2.js?v=0353"></script>
 <script src="assets/talk/edit-1645.js"></script>
@@ -1020,7 +1020,7 @@ document.addEventListener('ended',e=>{const v=e.target;if(v.tagName==='VIDEO'){
   /* data-advance: 영상이 끝나면 그 쪽이 지금 쪽일 때만 다음 쪽으로 (07 쪽, 팀장 12:02) */
   if(fr&&v.hasAttribute('data-advance')&&STOPS[cur]&&STOPS[cur].el===fr)next();
   /* data-reveal: 영상이 끝나면 그 쪽 0 단계일 때만 1 단계 글 판을 띄움, 쪽은 넘기지 않음 (27 쪽, 팀장 05:14) */
-  if(fr&&v.hasAttribute('data-reveal')&&STOPS[cur]&&STOPS[cur].el===fr&&step===0){go(cur,1);setTimeout(()=>{if(STOPS[cur]&&STOPS[cur].el===fr&&step===1){clk++;go(cur+1,0);}},4000);/* 팀장 05:20: 글 판 4 초 뒤 다음 쪽 */}}},true);
+  if(fr&&v.hasAttribute('data-reveal')&&STOPS[cur]&&STOPS[cur].el===fr&&step===0){clk++;go(cur,1);if(v.hasAttribute('data-reveal-next'))setTimeout(()=>{if(STOPS[cur]&&STOPS[cur].el===fr&&step===1){clk++;go(cur+1,0);}},4000);/* 팀장 05:20: 글 판 4 초 뒤 다음 쪽 */}}},true);
 /* data-sync="eid": 짝 영상과 시각을 맞춘다 (18 쪽 시뮬 · 실기, 팀장 04:14) */
 document.addEventListener('timeupdate',e=>{const v=e.target;if(v.tagName!=='VIDEO'||!v.dataset.sync)return;const fr=v.closest('.frame');const m=fr&&fr.querySelector('video[data-eid="'+v.dataset.sync+'"]');if(!m||m.paused||m.readyState<2)return;if(Math.abs(v.currentTime-m.currentTime)>0.08&&Math.abs(v.currentTime-m.currentTime)<9)v.currentTime=m.currentTime;},true);
 /* data-tags="초:글:결|…": 영상 시각에 맞춰 아래 꼬리표를 바꿈 (10 · 10.2 쪽) */
