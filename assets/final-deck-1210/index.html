@@ -23,7 +23,9 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
 body{font-family:var(--font);color:var(--ink);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
-#viewport{position:fixed;inset:0;display:grid;place-items:center}
+/* 2026-12-09 팀장 13:47: 폰에서 검은 화면. 1600 폭보다 좁으면 grid 가 무대를 화면 밖으로 밀었다. MVP 덱 (2026-10-02) 과 같은 고침: 칸을 화면 폭에 묶고 넘친 무대를 가운데로 */
+#viewport{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;overflow:hidden}
+@media (max-width:900px),(hover:none) and (pointer:coarse){#notes{inset:0!important;width:auto!important;border-radius:0!important;padding:18px 16px calc(18px + env(safe-area-inset-bottom))!important}#remote{bottom:16px}}
 #stage{position:relative;width:1600px;height:900px;transform:scale(var(--scale,1));flex:none;overflow:hidden;background:#000}
 #world{position:absolute;left:0;top:0;width:9280px;height:9200px;transform-origin:0 0;background:#000}
 #world.moving{will-change:transform}
