@@ -50,6 +50,7 @@ body{font-family:var(--font);color:var(--ink);letter-spacing:-.01em;-webkit-font
 .flow li+li::before{content:'';position:absolute;left:-34px;top:50%;width:24px;height:2px;background:var(--accent)}
 .flow li+li::after{content:'';position:absolute;left:-14px;top:calc(50% - 5px);border:5px solid transparent;border-left:7px solid var(--accent);border-right:0}
 .flow li.hi{border-color:var(--accent);color:var(--accent)}
+.s15two .s15h{position:absolute;left:0;top:0;margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}.s15two .s15b{position:absolute;box-sizing:border-box;height:104px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}.s15two .s15b b{display:block;font-size:30px;font-weight:800;color:var(--ink)}.s15two .s15b span{display:block;margin-top:6px;font-size:19px;color:var(--muted)}.s15two .s15b.acc{height:76px;padding:18px 20px;border-color:#00C389;background:rgba(0,195,137,.10);text-align:center}.s15two .s15b.acc b{color:#00C389}
 .stat{position:absolute;margin:0;font-variant-numeric:tabular-nums}
 .stat b{display:block;font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-.04em}
 .stat span{display:block;margin-top:8px;font-size:20px;color:var(--muted)}
@@ -762,11 +763,18 @@ body:has(#appframe:not([hidden])) #remoteChip{display:none}
     <p class="cap" data-eid="s15-ok-cap" style="left:64px;top:812px;width:960px">앱 지도 탭 · 실측 지도로 올린 Go2 X-L2 미로</p>
   </div>
   <div data-eid="s15-fleet" data-only="5" style="position:absolute;left:0;top:0;width:1600px;height:900px">
-    <img class="media" data-eid="s15-img3" src="assets/scan/img3-control-go2x-edu.webp" alt="" style="left:64px;top:262px;width:864px;height:540px">
-    <p class="cap" data-eid="s15-fleet-cap" style="left:64px;top:812px;width:960px">Go2 X 와 다른 로봇 Go2-8585 를 한 관제 화면에서</p>
+    <img class="media" data-eid="s15-img3" src="assets/scan/img3-two-robots-2125.webp" alt="" style="left:64px;top:262px;width:960px;height:562px">
+    <p class="cap" data-eid="s15-fleet-cap" style="left:64px;top:836px;width:960px">Go2 X 와 다른 로봇 Go2-8585 를 한 관제 화면에서</p>
+    <div class="s15two" data-eid="s15-two" style="position:absolute;left:1080px;top:262px;width:456px;height:450px">
+      <p class="s15h">다른 제원으로도 검증</p>
+      <div class="s15b" style="left:0;top:60px;width:216px"><b>Go2-8585</b><span>L1 + HESAI XT16</span></div>
+      <div class="s15b" style="left:240px;top:60px;width:216px"><b>Go2 X</b><span>Unitree L2</span></div>
+      <svg viewBox="0 0 456 450" width="456" height="450" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true"><g fill="none" stroke="#00C389" stroke-width="3"><path d="M108 164V194H228V220"/><path d="M348 164V194H228"/><path d="M228 308V354"/></g><g fill="#00C389"><path d="M220 216L228 230L236 216Z"/><path d="M220 350L228 364L236 350Z"/></g></svg>
+      <div class="s15b acc" style="left:0;top:232px;width:456px"><b>같은 에이전트</b></div>
+      <div class="s15b acc" style="left:0;top:366px;width:456px"><b>같은 앱</b></div>
+    </div>
   </div>
   <div class="stat" data-eid="s15-drift" data-only="1 2 3 4" style="left:1080px;top:262px"><b>0.309 → 0.004 m</b><span>걸은 길 처음 · 끝 차 (후처리 전 → 후)</span></div>
-  <div class="stat" data-eid="s15-spec" data-only="5" style="left:1080px;top:262px;width:456px"><b>다른 제원으로도<br>검증</b><span>Go2-8585 · L1 + HESAI XT16 · 같은 에이전트 · 같은 앱</span></div>
   <div class="stat" data-eid="s15-px" data-only="3 4" style="left:1080px;top:420px"><b>13 px</b><span>사진 위 잔차 중앙 · 약 5 cm</span></div>
   <div class="stat" data-eid="s15-icp" data-only="3 4" style="left:1080px;top:578px"><b>0.6 · 0.5 cm</b><span>세 라이다 벽 점 맞춤 중앙</span></div>
   <ul class="chips" data-eid="s15-lidar" data-only="3 4" style="left:1080px;top:740px;width:456px"><li>Unitree L2</li><li>Unitree L1</li><li>HESAI</li></ul>
