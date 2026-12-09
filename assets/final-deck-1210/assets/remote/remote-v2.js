@@ -54,7 +54,8 @@ window.FOOTHOLD_REMOTE=window.FOOTHOLD_REMOTE||{"url": "https://lygwdpaifjahdfif
   }
   function send(index,step){
     if(!channel||applying)return;
-    channel.send({type:'broadcast',event:'goto',payload:{index,step,from:me,role,t:Date.now()}});
+    const k=(role==='deck'&&window.footholdDeck)?window.footholdDeck.state.k:undefined;
+    channel.send({type:'broadcast',event:'goto',payload:{index,step,k,from:me,role,t:Date.now()}});
   }
   // 2026-12-09 최종 덱 덧댐: 폰이 쪽 번호 대신 「다음 · 이전」 명령을 보낸다. 덱이 next()/prev() 로 받아 영상 대기 · 소리 켜기를 스스로 판단하고, 바뀐 상태를 다시 보낸다.
   function cmd(c){if(!channel)return false;channel.send({type:'broadcast',event:'goto',payload:{cmd:c,from:me,role,t:Date.now()}});return true}

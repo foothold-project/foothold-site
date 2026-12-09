@@ -902,7 +902,7 @@ body:has(#appframe:not([hidden])) #remoteChip{display:none}
 <script src="assets/s16/overlay.js"></script>
 <script src="assets/talk/talk-1645.js"></script>
 <script>window.FOOTHOLD_REMOTE_ROLE="deck";</script>
-<script src="assets/remote/remote-v2.js"></script>
+<script src="assets/remote/remote-v2.js?v=0353"></script>
 <script src="assets/talk/edit-1645.js"></script>
 <script>
 /* 카메라 엔진 (v3 에서 가져옴): 9280x8060 바탕 위에서 쪽 (1600x900) 사이를 옮겨 다닌다.
@@ -1061,6 +1061,7 @@ function flyShared(a,b,dur){
     const t={a:an};travelers.push(t);
     an.finished.catch(()=>{}).finally(()=>{src.style.visibility='';dest.style.visibility='';c.remove();});});
 }
+let clk=0;
 function go(i,k=0,instant=false){
   i=Math.max(0,Math.min(STOPS.length-1,i));const prevI=cur,prevS=STOPS[cur],changed=i!==cur,prevStep=step;
   cur=i;step=Math.max(0,Math.min(stepsOf(STOPS[cur]),k));loadNear();
@@ -1073,6 +1074,7 @@ function go(i,k=0,instant=false){
   history.replaceState(null,'','#'+(cur+1)+(step?'.'+step:''));renderNotes();
   const ns=stepsOf(STOPS[cur]);document.getElementById('prog').style.width=((cur+(ns?step/(ns+1):0))/(STOPS.length-1)*100)+'%';
   const pg=document.getElementById('pgno');pg.textContent=String(cur+1).padStart(2,'0')+' / '+STOPS.length;pg.dataset.on=STOPS[cur].el.dataset.stop||'';
+  if(changed)clk=0;else if(step<prevStep)clk=step;if(step>clk)clk=step; /* mai 03:53 폰 하이라이트: 영상 트는 클릭도 센다 */
   if(window.footholdRemote&&!footholdRemote.applying)footholdRemote.send(cur,step);
 }
 /* mai 10:58: 시연 15 판부터 소리 있음. data-sound 영상은 소리 켜고 재생. 브라우저가 막으면 음소거로 재생하고 다음 클릭은 넘기지 않고 소리만 켬 */
@@ -1086,7 +1088,7 @@ function sndHint(){const on=[...STOPS[cur].el.querySelectorAll('video[data-sound
 function unmuteNow(){const u=[...STOPS[cur].el.querySelectorAll('video[data-sound]')].filter(v=>v._needUnmute);if(!u.length)return false;u.forEach(v=>{v._needUnmute=false;v.muted=false;v.volume=1;});sndHint();return true;}
 let sndUnlocked=false;function sndUnlock(){if(sndUnlocked)return;sndUnlocked=true;document.querySelectorAll('video[data-sound]').forEach(v=>{if(!v.paused||v._needUnmute||!v.getAttribute('src'))return;const t=v.currentTime,m=v.muted;v.volume=0;v.muted=false;const p=v.play();if(p)p.then(()=>{v.pause();try{v.currentTime=t;}catch(e){}v.muted=m;v.volume=1;}).catch(()=>{v.muted=m;v.volume=1;});});}
 addEventListener('pointerdown',sndUnlock,true);addEventListener('keydown',sndUnlock,true);setInterval(sndHint,400);
-function next(){if(window.__appFrame&&__appFrame.open)__appFrame.hide();const s=STOPS[cur];if(unmuteNow())return;if(s.el.dataset.app&&step===0&&window.__appFrame){__appFrame.show();go(cur,1);return;}if(s.el.dataset.app&&step===0){let w=null;try{w=window.open(s.el.dataset.app,'foothold-app')}catch(e){}s.el.classList.toggle('appblocked',!w);window.__appOpened=!!w;go(cur,1);return;}const w=[...s.el.querySelectorAll('video[data-wait],video[data-pause]')].filter(v=>v._armed);
+function next(){if(window.__appFrame&&__appFrame.open)__appFrame.hide();const s=STOPS[cur];if(unmuteNow())return;clk++;setTimeout(()=>{if(window.footholdRemote)footholdRemote.send(cur,step)},0);if(s.el.dataset.app&&step===0&&window.__appFrame){__appFrame.show();go(cur,1);return;}if(s.el.dataset.app&&step===0){let w=null;try{w=window.open(s.el.dataset.app,'foothold-app')}catch(e){}s.el.classList.toggle('appblocked',!w);window.__appOpened=!!w;go(cur,1);return;}const w=[...s.el.querySelectorAll('video[data-wait],video[data-pause]')].filter(v=>v._armed);
   if(w.length){s.el.classList.add('playing');w.forEach(v=>{v._armed=false;v.play().catch(()=>{});});return;}
   if(step<stepsOf(s))go(cur,step+1);else if(cur<STOPS.length-1)go(cur+1,0);}
 function prev(){if(window.__appFrame&&__appFrame.open){__appFrame.hide();return;}if(step>0)go(cur,step-1);else if(cur>0)go(cur-1,stepsOf(STOPS[cur-1]));}
@@ -1112,7 +1114,7 @@ document.querySelectorAll('.appbtn').forEach(a=>a.addEventListener('click',e=>{e
 document.getElementById('blank').addEventListener('click',e=>{e.stopPropagation();e.currentTarget.hidden=true;});
 /* 폰 리모트 (MVP 덱 2026-10-02 코드). 폰은 「다음 · 이전」 명령을 보내고, 덱은 next()/prev() 로 받아 바뀐 상태를 돌려준다. 쪽 번호로 오면 그 자리로 간다. */
 if(window.footholdTalk)footholdTalk.on(()=>renderNotes());
-window.footholdDeck={get state(){return {current:cur,step,count:STOPS.length}}};
+window.footholdDeck={get state(){return {current:cur,step,k:clk,count:STOPS.length}}};
 window.__remoteApply=p=>{if(p.cmd){(p.cmd==='prev'?(()=>{if(!unmuteNow())prev();}):next)();setTimeout(()=>{if(window.footholdRemote)footholdRemote.send(cur,step)},0);return;}go(Number(p.index)||0,Number(p.step)||0)};
 function toggleRemote(){const r=document.querySelector('#remote');r.hidden=!r.hidden;if(!r.hidden){const i=r.querySelector('input');try{i.value=i.value||localStorage.getItem('foothold-room')||''}catch(e){}i.focus()}}
 function remoteConnect(){const i=document.querySelector('#remote input');if(window.footholdRemote)footholdRemote.connect(i.value)}
