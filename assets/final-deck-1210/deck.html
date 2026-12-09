@@ -196,21 +196,20 @@ img.s08end.show{opacity:1}
 .s08row p em{font-style:normal;transition:color .5s}
 .s08row.go2{position:absolute;left:0;top:0;width:100%}
 .frame[data-k="0"] .s08row.go2,
-.frame[data-k="1"] .s08row.r-j,.frame[data-k="2"] .s08row.r-j,
-.frame[data-k="3"] .s08row.r-s1,.frame[data-k="4"] .s08row.r-s2,.frame[data-k="5"] .s08row.r-c{--cur:1}
+.frame[data-stop="s08"][data-k="1"] .s08row.r-j,
+.frame[data-stop="s08"][data-k="2"] .s08row.r-s1,.frame[data-stop="s08"][data-k="3"] .s08row.r-s2,.frame[data-stop="s08"][data-k="4"] .s08row.r-c{--cur:1}
 .s08row h3{color:color-mix(in srgb,var(--accent) calc(var(--cur,0)*100%),var(--muted))}
 .frame .s08row p{font-size:calc(22px + var(--cur,0)*8px);line-height:calc(32px + var(--cur,0)*12px);font-weight:calc(400 + var(--cur,0)*300);color:color-mix(in srgb,#fff calc(var(--cur,0)*100%),var(--muted))}
-.frame[data-k="2"] .s08row.r-j p em{color:var(--accent)}
+.frame[data-stop="s08"][data-k="1"] .s08row.r-j p em{color:var(--accent)}
 .s08prog{position:absolute;margin:0;padding:0;list-style:none;border-top:2px solid rgba(255,255,255,.14);display:flex;gap:20px;transition:opacity .6s ease}
 .s08prog li{position:relative;width:180px;padding-top:10px;font-size:18px;line-height:24px;font-weight:700;color:var(--muted);transition:color .5s}
 .s08prog li::before{content:'';position:absolute;left:0;top:-3px;width:180px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
-.frame:is([data-k="1"],[data-k="2"],[data-k="3"],[data-k="4"],[data-k="5"]) .s08prog li.p-j,
-.frame:is([data-k="3"],[data-k="4"],[data-k="5"]) .s08prog li.p-s,
-.frame[data-k="5"] .s08prog li.p-c{color:var(--accent)}
-.frame:is([data-k="1"],[data-k="2"],[data-k="3"],[data-k="4"],[data-k="5"]) .s08prog li.p-j::before,
-.frame:is([data-k="3"],[data-k="4"],[data-k="5"]) .s08prog li.p-s::before,
-.frame[data-k="5"] .s08prog li.p-c::before{transform:none}
-.frame[data-k="6"] :is(.s08txt,.s08prog){opacity:0}
+.frame[data-stop="s08"]:is([data-k="1"],[data-k="2"],[data-k="3"],[data-k="4"]) .s08prog li.p-j,
+.frame[data-stop="s08"]:is([data-k="2"],[data-k="3"],[data-k="4"]) .s08prog li.p-s,
+.frame[data-stop="s08"][data-k="4"] .s08prog li.p-c{color:var(--accent)}
+.frame[data-stop="s08"]:is([data-k="1"],[data-k="2"],[data-k="3"],[data-k="4"]) .s08prog li.p-j::before,
+.frame[data-stop="s08"]:is([data-k="2"],[data-k="3"],[data-k="4"]) .s08prog li.p-s::before,
+.frame[data-stop="s08"][data-k="4"] .s08prog li.p-c::before{transform:none}
 .frame[data-k="1"] .s08row.r-j.on{transition-delay:.3s} /* 들어옴 글이 먼저 사라진 뒤 관절 줄 (겹쳐 보이지 않게) */
 .frame[data-k="1"] .s08row.go2{transition-duration:.3s}
 
@@ -315,12 +314,14 @@ img.s08end.show{opacity:1}
 .fcap{margin:20px 0 0;font-size:30px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
 .pips{position:absolute;left:830px;top:790px;display:flex;gap:10px}
 .pips i{width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);transition:background .5s}
-.frame[data-k="0"] .ftrack{transform:translateX(0px)}.frame[data-k="0"] .fcard:nth-child(1){opacity:1;transform:none}.frame[data-k="0"] .pips i:nth-child(-n+1){background:var(--accent)}
-.frame[data-k="1"] .ftrack{transform:translateX(-712px)}.frame[data-k="1"] .fcard:nth-child(2){opacity:1;transform:none}.frame[data-k="1"] .pips i:nth-child(-n+2){background:var(--accent)}
-.frame[data-k="2"] .ftrack{transform:translateX(-1424px)}.frame[data-k="2"] .fcard:nth-child(3){opacity:1;transform:none}.frame[data-k="2"] .pips i:nth-child(-n+3){background:var(--accent)}
-.frame[data-k="3"] .ftrack{transform:translateX(-2136px)}.frame[data-k="3"] .fcard:nth-child(4){opacity:1;transform:none}.frame[data-k="3"] .pips i:nth-child(-n+4){background:var(--accent)}
-.frame[data-k="4"] .ftrack{transform:translateX(-2848px)}.frame[data-k="4"] .fcard:nth-child(5){opacity:1;transform:none}.frame[data-k="4"] .pips i:nth-child(-n+5){background:var(--accent)}
-.frame[data-k="5"] .ftrack{transform:translateX(-3560px)}.frame[data-k="5"] .fcard:nth-child(6){opacity:1;transform:none}.frame[data-k="5"] .pips i:nth-child(-n+6){background:var(--accent)}
+/* 2026-12-09 팀장 14:11: 그림 길은 들어온 직후 비어 있고, 클릭 n 에 n 번째 그림 (클릭 여섯, 대본 클릭 표시와 같게) */
+.frame[data-k="0"] .ftrack{transform:translateX(0px)}
+.frame[data-k="1"] .ftrack{transform:translateX(-0px)}.frame[data-k="1"] .fcard:nth-child(1){opacity:1;transform:none}.frame[data-k="1"] .pips i:nth-child(-n+1){background:var(--accent)}
+.frame[data-k="2"] .ftrack{transform:translateX(-712px)}.frame[data-k="2"] .fcard:nth-child(2){opacity:1;transform:none}.frame[data-k="2"] .pips i:nth-child(-n+2){background:var(--accent)}
+.frame[data-k="3"] .ftrack{transform:translateX(-1424px)}.frame[data-k="3"] .fcard:nth-child(3){opacity:1;transform:none}.frame[data-k="3"] .pips i:nth-child(-n+3){background:var(--accent)}
+.frame[data-k="4"] .ftrack{transform:translateX(-2136px)}.frame[data-k="4"] .fcard:nth-child(4){opacity:1;transform:none}.frame[data-k="4"] .pips i:nth-child(-n+4){background:var(--accent)}
+.frame[data-k="5"] .ftrack{transform:translateX(-2848px)}.frame[data-k="5"] .fcard:nth-child(5){opacity:1;transform:none}.frame[data-k="5"] .pips i:nth-child(-n+5){background:var(--accent)}
+.frame[data-k="6"] .ftrack{transform:translateX(-3560px)}.frame[data-k="6"] .fcard:nth-child(6){opacity:1;transform:none}.frame[data-k="6"] .pips i:nth-child(-n+6){background:var(--accent)}
 
 /* 10.1 · 10.3 구조 (곧은 화살표) */
 .blk{position:absolute;border:2px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
@@ -545,7 +546,7 @@ aside.notes{display:none}
   <aside class="notes">3:00 · 들어옴: 한 줄이 세 칸으로 갈라짐 (윗선이 가운데에서 갈라져 펼쳐짐). 말: 처음 보는 험지를 걷게 했고, 걷게 된 로봇이 임무를 하도록 주행을 붙였고, 그것을 사람이 맡기고 관리하는 플랫폼으로 묶었다. 이 셋이 우리가 집중한 것이자 결론.</aside>
 </section>
 
-<section class="frame" data-stop="s08" data-name="08 로봇이 움직이려면" data-steps="6" style="left:5680px;top:3580px">
+<section class="frame" data-stop="s08" data-name="08 로봇이 움직이려면" data-steps="4" style="left:5680px;top:3580px">
   <p class="eyebrow" data-eid="s08-eyebrow">WHAT · 무엇을 만들었나</p>
   <p class="title" data-eid="s08-title">로봇이 움직이려면</p>
   <canvas class="s08cv" data-eid="s08-cv" width="960" height="720" data-base="assets/s08/" data-counts="[145,120,121,97,145,49]"></canvas>
@@ -553,16 +554,16 @@ aside.notes{display:none}
   <div class="s08txt" data-eid="s08-txt" style="left:940px;top:190px;width:596px">
     <div class="s08row go2" data-only="0"><h3>Unitree Go2</h3><p>네 다리로 걷는 로봇<br>모든 실험을 이 로봇으로 했습니다</p></div>
     <div class="s08row r-j" data-step="1"><h3>관절</h3><p>다리마다 세 관절 · <em>열두 관절</em></p></div>
-    <div class="s08row r-s1" data-step="3"><h3>몸에서 읽는 것</h3><p>관절 각 · 속도 · 몸 기울기 IMU</p></div>
-    <div class="s08row r-s2" data-step="4"><h3>밖을 보는 것</h3><p>카메라 D435i · 라이다 L2</p></div>
-    <div class="s08row r-c" data-step="5"><h3>명령은 세 개</h3><p>앞뒤 속도 · 옆 속도 · 회전<br>→ 보행 정책 → 열두 관절 목표 각</p></div>
+    <div class="s08row r-s1" data-step="2"><h3>몸에서 읽는 것</h3><p>관절 각 · 속도 · 몸 기울기 IMU</p></div>
+    <div class="s08row r-s2" data-step="3"><h3>밖을 보는 것</h3><p>카메라 D435i · 라이다 L2</p></div>
+    <div class="s08row r-c" data-step="4"><h3>명령은 세 개</h3><p>앞뒤 속도 · 옆 속도 · 회전<br>→ 보행 정책 → 열두 관절 목표 각</p></div>
   </div>
   <ol class="s08prog" data-eid="s08-prog" style="left:940px;top:812px;width:596px"><li class="p-j">관절</li><li class="p-s">감각</li><li class="p-c">명령</li></ol>
   <aside class="notes">3:40 · 들어옴: 정면에 서 있는 Go2, 움직이지 않음. 클릭마다 한 구간만 돌고 그 끝에서 멈춤 (24 fps). 1 턴테이블 한 바퀴 뒤 다리 넷이 떨어져 나옴 (6 초) → 2 다시 붙고 엉덩이 관절 표시, 열두 관절 (5 초) → 3 발이 바닥을 딛고 무릎 되먹임, 몸에서 읽는 것 (5 초) → 4 앞쪽 사선으로 돌며 카메라 시야 · 라이다, 밖을 보는 것 (4 초) → 5 앞뒤 · 옆 · 회전 화살표, 명령 세 개 → 보행 정책 → 열두 관절 목표 각 (6 초) → 6 정면으로 돌며 가운데로 (2 초, 글 사라짐), 말: 이 몸으로 무엇을 탐구했나. 끝 그림이 다음 쪽 첫 그림과 같은 파일 · 같은 자리. 그림은 설명용 기구학 렌더 (정책 출력 · 실측 아님). 제원: Unitree L2 · Jetson Orin NX · Intel RealSense D435i. 흰 바닥 원판은 코드로 지움 (assets/s08 · 677 장 전수 검사).</aside>
 </section>
 
 <!-- ===== 무엇을 탐구했나 ===== -->
-<section class="frame" data-stop="s09" data-name="09 보행 둘, 주행 둘" data-steps="2" style="left:7520px;top:3580px">
+<section class="frame" data-stop="s09" data-name="09 보행 둘, 주행 둘" data-steps="2" data-enter="cut" style="left:7520px;top:3580px">
   <p class="eyebrow" data-eid="s09-eyebrow">HOW · 무엇을 탐구했나</p>
   <p class="title" data-eid="s09-title">보행 둘, 주행 둘</p>
   <img class="fig" data-eid="s09-go2x" data-interim="go2x-standup" data-shared="go2c" src="assets/go2/go2-front6-v6g.webp" alt="" style="left:548px;top:200px;width:504px;height:600px">
@@ -577,7 +578,7 @@ aside.notes{display:none}
   <aside class="notes">4:30 · 가운데 검은 칸은 우리 Go2 X 애니메이션 자리 (정면 로봇이 제대로 못 서고 쓰러지다가 점점 서고 걷게 됨, 아직 없음). 실패 영상은 12 쪽에서 많이 나오니 여기서는 쓰지 않음. 클릭: 왼쪽 보행 (START · AME-2) → 오른쪽 주행 (A* · HiPAN). 왜 둘씩: 보행은 명령대로 걷는 걸음과 지형을 보고 넘는 걸음, 주행은 큰 길을 잡는 A* 와 막힌 곳을 푸는 HiPAN.</aside>
 </section>
 
-<section class="frame" data-stop="s10" data-name="10 보행: START 주행: HiPAN" data-steps="5" style="left:7520px;top:4720px">
+<section class="frame" data-stop="s10" data-name="10 보행: START 주행: HiPAN" data-steps="6" style="left:7520px;top:4720px">
   <p class="eyebrow" data-eid="s10-eyebrow">HOW · 무엇을 탐구했나</p>
   <p class="title" data-eid="s10-title">보행: START<span class="tgap"></span>주행: HiPAN</p>
   <div class="s10vid" data-eid="s10-vid"><video data-eid="s10-video" data-once data-tags="0:학습 초기 · 넘어짐:bad|12:학습 뒤 · 평형대 통과:ok" data-src="assets/s10/start-beam-fail-pass.mp4" muted loop playsinline preload="none"></video></div>
@@ -604,7 +605,7 @@ aside.notes{display:none}
   <aside class="notes">(팀장 10:23) 들어오면 첫 단계 그림이 바로 그려짐. 이전 Manim 판 모양 그대로 (manim-0414), (클릭) 그림이 그려짐. 구간 끝마다 멈춤. 0: 깊이 영상 → 거친 지도 → U-Net 다듬기 → 복원 지도 32 × 16 (지형 복원). (클릭) 몸 감각 이력 10 × 45 와 복원 지도가 추정기 (GRU · transformer) 로, 잠재 51 → 관절 목표 12. (클릭) 정답 지도는 학습 때만 쓴다.</aside>
 </section>
 
-<section class="frame" data-stop="s10c" data-name="10.2 보행: AME-2 주행: A*" data-steps="5" style="left:7520px;top:7000px">
+<section class="frame" data-stop="s10c" data-name="10.2 보행: AME-2 주행: A*" data-steps="6" style="left:7520px;top:7000px">
   <p class="eyebrow" data-eid="s10c-eyebrow">HOW · 무엇을 탐구했나</p>
   <p class="title" data-eid="s10c-title">보행: AME-2<span class="tgap"></span>주행: A*</p>
   <div class="s10vid" data-eid="s10c-vid"><video data-eid="s10c-video" data-once data-tags="0:학습 초기 · 틈에서 떨어짐:bad|10:학습 뒤 · 같은 지형:ok" data-src="assets/s10/ame2-gap-early-teacher-2x.mp4" muted loop playsinline preload="none"></video></div>
@@ -873,7 +874,7 @@ aside.notes{display:none}
 <script src="assets/s16/steps-fig2.js"></script>
 <script src="assets/s16/steps-fig3.js"></script>
 <script src="assets/s16/overlay.js"></script>
-<script src="assets/talk/talk.js"></script>
+<script src="assets/talk/talk-1440.js"></script>
 <script>window.FOOTHOLD_REMOTE_ROLE="deck";</script>
 <script src="assets/remote/remote-v2.js"></script>
 <script src="assets/talk/edit.js"></script>
@@ -1094,7 +1095,7 @@ if(window.footholdRemote)footholdRemote.onStatus((st,room)=>{const el=document.q
 window.deck={go,next,prev,targetRect,worldRect,get state(){return{cur,step,total:STOPS.length,steps:stepsOf(STOPS[cur]),name:stopName(STOPS[cur]),cam:{...cam},moving:!!anim}}};
 const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/);go(m?Number(m[1])-1:0,m&&m[2]?Number(m[2]):0,true);
 </script>
-<script src="assets/s08/s08-0553.js"></script>
+<script src="assets/s08/s08-1440.js"></script>
 <script src="assets/edit.js"></script>
 </body>
 </html>
