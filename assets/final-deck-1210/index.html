@@ -865,7 +865,7 @@ aside.notes{display:none}
 
 </div><div id="veil"></div><div id="prog"></div><div id="pgno"></div><div id="sndhint" hidden>클릭하면 소리 켜짐</div></div></div>
 <aside id="notes" hidden></aside>
-<div id="remote" hidden><b>폰 리모트</b><p>휴대폰에서 대본 페이지 (이 덱 주소의 index.html 을 script.html 로 바꾼 주소) 를 열고 같은 방 코드를 넣으면, 휴대폰에서 넘길 때 이 화면이 넘어갑니다. 끊겨도 키보드로 그대로 넘깁니다.</p><label>방 코드 <input type="text" maxlength="24" placeholder="예: foothold" autocomplete="off"></label><button onclick="remoteConnect()">연결</button><button onclick="remoteOff()">끊기</button><span id="remoteStatus">리모트 꺼짐</span></div>
+<div id="remote" hidden><b>폰 리모트</b><p>휴대폰에서 <b>foothold-project.vercel.app/assets/final-deck-1210/script</b> 를 열면 기본 방 foothold-final 로 저절로 짝이 됩니다. 휴대폰에서 넘기면 이 화면이 넘어가고, 끊겨도 키보드로 그대로 넘깁니다. 방을 바꿀 때만 아래 칸에 새 코드를 넣으세요 (폰도 같은 코드로).</p><label>방 코드 <input type="text" maxlength="24" placeholder="예: foothold" autocomplete="off"></label><button onclick="remoteConnect()">연결</button><button onclick="remoteOff()">끊기</button><span id="remoteStatus">리모트 꺼짐</span></div>
 <span id="remoteChip" hidden></span>
 <div id="blank" hidden></div>
 
@@ -875,7 +875,7 @@ aside.notes{display:none}
 <script src="assets/s16/overlay.js"></script>
 <script src="assets/talk/talk.js"></script>
 <script>window.FOOTHOLD_REMOTE_ROLE="deck";</script>
-<script src="assets/remote/remote.js"></script>
+<script src="assets/remote/remote-v2.js"></script>
 <script src="assets/talk/edit.js"></script>
 <script>
 /* 카메라 엔진 (v3 에서 가져옴): 9280x8060 바탕 위에서 쪽 (1600x900) 사이를 옮겨 다닌다.
