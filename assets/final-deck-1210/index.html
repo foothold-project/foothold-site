@@ -451,6 +451,12 @@ aside.notes{display:none}
 /* 28 쪽 시연: 첫 클릭에 공개 앱을 새 탭으로 연다. 브라우저가 막으면 (폰 넘김) 큰 「앱 열기」 단추 (2026-12-09 팀장 15:48) */
 .appbtn{display:none;position:absolute;left:600px;top:540px;width:400px;height:110px;border-radius:14px;background:var(--accent,#7fd1b9);color:#0b0d0c;font-size:44px;font-weight:800;align-items:center;justify-content:center;text-decoration:none;z-index:5}
 .frame.appblocked .appbtn{display:flex}
+/* 같은 주소 앱 iframe 모드 (app.foothold-project.dev/deck/ 에서만, 2026-12-09 팀장 16:11 「하나의 흐름」) */
+#appframe{position:fixed;inset:0;z-index:60;background:#000}
+#appframe iframe{width:100%;height:100%;border:0;display:block}
+#appback{position:fixed;right:14px;bottom:14px;z-index:61;font:600 14px/1 system-ui,sans-serif;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.6);color:#fff;opacity:.7;cursor:pointer}
+#appback:hover{opacity:1}
+body:has(#appframe:not([hidden])) #remoteChip{display:none}
 </style>
 </head>
 <body>
@@ -878,10 +884,10 @@ aside.notes{display:none}
 <script src="assets/s16/steps-fig2.js"></script>
 <script src="assets/s16/steps-fig3.js"></script>
 <script src="assets/s16/overlay.js"></script>
-<script src="assets/talk/talk-1600.js"></script>
+<script src="assets/talk/talk-1645.js"></script>
 <script>window.FOOTHOLD_REMOTE_ROLE="deck";</script>
 <script src="assets/remote/remote-v2.js"></script>
-<script src="assets/talk/edit.js"></script>
+<script src="assets/talk/edit-1645.js"></script>
 <script>
 /* 카메라 엔진 (v3 에서 가져옴): 9280x8060 바탕 위에서 쪽 (1600x900) 사이를 옮겨 다닌다.
    쪽마다 data-enter: fly (기본, 날기 · 먼 거리는 중간에 살짝 물러남) · cut (검정에서 바로) · fade (어둠으로 갔다가) · flip (뒤집어 들어옴).
@@ -1064,10 +1070,10 @@ function sndHint(){const on=[...STOPS[cur].el.querySelectorAll('video[data-sound
 function unmuteNow(){const u=[...STOPS[cur].el.querySelectorAll('video[data-sound]')].filter(v=>v._needUnmute);if(!u.length)return false;u.forEach(v=>{v._needUnmute=false;v.muted=false;v.volume=1;});sndHint();return true;}
 let sndUnlocked=false;function sndUnlock(){if(sndUnlocked)return;sndUnlocked=true;document.querySelectorAll('video[data-sound]').forEach(v=>{if(!v.paused||v._needUnmute||!v.getAttribute('src'))return;const t=v.currentTime,m=v.muted;v.volume=0;v.muted=false;const p=v.play();if(p)p.then(()=>{v.pause();try{v.currentTime=t;}catch(e){}v.muted=m;v.volume=1;}).catch(()=>{v.muted=m;v.volume=1;});});}
 addEventListener('pointerdown',sndUnlock,true);addEventListener('keydown',sndUnlock,true);setInterval(sndHint,400);
-function next(){const s=STOPS[cur];if(unmuteNow())return;if(s.el.dataset.app&&step===0){let w=null;try{w=window.open(s.el.dataset.app,'foothold-app')}catch(e){}s.el.classList.toggle('appblocked',!w);window.__appOpened=!!w;go(cur,1);return;}const w=[...s.el.querySelectorAll('video[data-wait],video[data-pause]')].filter(v=>v._armed);
+function next(){if(window.__appFrame&&__appFrame.open)__appFrame.hide();const s=STOPS[cur];if(unmuteNow())return;if(s.el.dataset.app&&step===0&&window.__appFrame){__appFrame.show();go(cur,1);return;}if(s.el.dataset.app&&step===0){let w=null;try{w=window.open(s.el.dataset.app,'foothold-app')}catch(e){}s.el.classList.toggle('appblocked',!w);window.__appOpened=!!w;go(cur,1);return;}const w=[...s.el.querySelectorAll('video[data-wait],video[data-pause]')].filter(v=>v._armed);
   if(w.length){s.el.classList.add('playing');w.forEach(v=>{v._armed=false;v.play().catch(()=>{});});return;}
   if(step<stepsOf(s))go(cur,step+1);else if(cur<STOPS.length-1)go(cur+1,0);}
-function prev(){if(step>0)go(cur,step-1);else if(cur>0)go(cur-1,stepsOf(STOPS[cur-1]));}
+function prev(){if(window.__appFrame&&__appFrame.open){__appFrame.hide();return;}if(step>0)go(cur,step-1);else if(cur>0)go(cur-1,stepsOf(STOPS[cur-1]));}
 function stopName(s){return s.el.dataset.name||s.el.dataset.stop;}
 function renderNotes(){const n=document.getElementById('notes');if(n.hidden)return;const s=STOPS[cur];
   const a=s.el.querySelector('aside.notes');const t=(window.TALK||[])[cur];
@@ -1102,5 +1108,17 @@ const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/);go(m?Number(m[1])-1:0,m&&m[2]
 </script>
 <script src="assets/s08/s08-1440.js"></script>
 <script src="assets/edit.js"></script>
+<script>
+/* 같은 주소 앱 iframe 모드: 덱이 app.foothold-project.dev 에서 열렸을 때만 (시험: ?appframe=1&appsrc=...). 28 쪽 첫 클릭에 앱 (/#/fleet) 을 덱 안 전체 화면으로 보이고, 폰 넘김 · 덱 키 · 「발표로」 단추로 돌아와 29 쪽으로 간다. iframe 은 26 쪽부터 미리 띄워 두고 지우지 않는다. */
+(function(){const q=new URLSearchParams(location.search);if(!(location.hostname==='app.foothold-project.dev'||q.has('appframe')))return;
+  const src=q.get('appsrc')||'/#/fleet';const wrap=document.createElement('div');wrap.id='appframe';wrap.hidden=true;
+  wrap.innerHTML='<iframe title="FOOTHOLD 앱" allow="fullscreen; autoplay; gamepad; microphone; camera"></iframe><button type="button" id="appback">발표로</button>';
+  document.body.appendChild(wrap);const f=wrap.querySelector('iframe');let loaded=false;
+  function preload(){if(!loaded){loaded=true;f.src=src}}
+  setInterval(()=>{if(cur>=25)preload()},1000);
+  window.__appFrame={show(){preload();wrap.hidden=false;setTimeout(()=>{try{f.contentWindow.focus()}catch(e){}},50)},hide(){wrap.hidden=true;try{window.focus()}catch(e){}},get open(){return !wrap.hidden},get loaded(){return loaded}};
+  wrap.querySelector('#appback').addEventListener('click',e=>{e.stopPropagation();next();setTimeout(()=>{if(window.footholdRemote)footholdRemote.send(cur,step)},0);});
+})();
+</script>
 </body>
 </html>
